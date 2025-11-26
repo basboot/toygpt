@@ -1,5 +1,6 @@
 data
 vocab.json
+*.json
 
 # Created by https://www.toptal.com/developers/gitignore/api/python,venv,macos,visualstudiocode,phpstorm+all,pycharm+all
 # Edit at https://www.toptal.com/developers/gitignore?templates=python,venv,macos,visualstudiocode,phpstorm+all,pycharm+all
