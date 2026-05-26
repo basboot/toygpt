@@ -44,9 +44,31 @@ def load_jip_janneke_text(file_path):
                 data[-1]["body"].append(line.strip())
 
             characters = characters.union(set(line.strip()))
-            words = word_tokenize_sentence(line.strip())
-            tokens = tokens.union(set(words))
+            words = set(word_tokenize_sentence(line.strip()))
+
+            tokens = tokens.union(words)
             n_words += len(words)
+    return data, characters, tokens, n_words
+
+def load_json_text(file_path):
+    data = []
+    characters = set()
+    tokens = set()
+    n_words = 0
+
+    with open(file_path) as json_file:
+        json_data = json.load(json_file)
+
+        for item in json_data:
+            data.append(item)
+
+            for sentence in item["body"]:
+
+                characters = characters.union(set(sentence))
+                words = set(word_tokenize_sentence(sentence))
+
+                tokens = tokens.union(words)
+                n_words += len(words)
     return data, characters, tokens, n_words
 
 
@@ -74,6 +96,7 @@ def tokens_to_sentence(tokens, vocabulary):
 if __name__ == '__main__':
 
     stories, characters, tokens, n_tokens = load_jip_janneke_text("data/823174651-129-Jip-en-Janneke-1.txt")
+    # stories, characters, tokens, n_tokens = load_json_text("data/gpt_avi_m3.json")
 
     vocabulary = create_vocabulary(tokens, save=True)
 

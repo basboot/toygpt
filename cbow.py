@@ -5,8 +5,8 @@ from torch.utils.data import Dataset, DataLoader
 
 from preprocess_text import load_jip_janneke_text, word_tokenize_sentence, tokens_to_sentence
 
-DIMENSIONS = 100
-WINDOW_SIZE = 10
+DIMENSIONS = 10
+WINDOW_SIZE = 5
 
 # TODO: "<PAD>" en "<UNK>" na trainen PAD = 0, UNK = AVG (pad al goed door embeddings setting)
 
@@ -113,7 +113,7 @@ class CBOWDataset(Dataset):
 dataset = CBOWDataset(X, Y, vocabulary, fixed_length=WINDOW_SIZE * 2)
 dataloader = DataLoader(dataset, batch_size=32, shuffle=True)
 
-optimizer = torch.optim.Adam(cbow.parameters(), lr=0.001)
+optimizer = torch.optim.Adam(cbow.parameters(), lr=0.01)
 criterion = nn.CrossEntropyLoss()
 
 
